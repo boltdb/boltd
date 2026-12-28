@@ -27,5 +27,9 @@ You can also use boltd as an `http.Handler` in your own application. To use it,
 simply add the handler to your muxer:
 
 ```go
-http.Handle("/introspect", http.StripPrefix("/introspect", boltd.NewHandler(mydb)))
+http.Handle("/introspect/", http.StripPrefix("/introspect", boltd.NewHandler(mydb)))
 ```
+
+Visit `/introspect/`. The trailing slash on the mux pattern registers the
+whole subtree, including `/introspect/page`. Strip only `/introspect` so
+the handler receives paths starting with `/`.
